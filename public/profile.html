@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Profile - ChessMaster</title>
+  <meta name="description" content="View your ChessMaster player card, rating, statistics and full game history.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="profile">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn menu-toggle" data-sidebar-toggle aria-label="Open navigation">
+            <span data-icon="menu" data-icon-size="20"></span>
+          </button>
+          <div>
+            <h1 class="topbar-title">Profile</h1>
+            <p class="topbar-subtitle">Your public player card, statistics &amp; game history</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+          <a class="topbar-avatar" id="topbar-avatar" href="/profile" aria-label="Open your profile"></a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="card loading-card" id="profile-loading">
+          <span class="spinner spinner-lg"></span>
+          <p>Loading your profile...</p>
+        </div>
+
+        <div id="profile-content" hidden>
+          <section class="card profile-hero" aria-labelledby="profile-name">
+            <div class="profile-identity">
+              <span id="profile-avatar"></span>
+              <div class="profile-identity-copy">
+                <span class="eyebrow"><span data-icon="user" data-icon-size="14"></span> Player card</span>
+                <h2 id="profile-name">Player</h2>
+                <p class="profile-handle" id="profile-handle">@username</p>
+                <p class="profile-joined" id="profile-joined"></p>
+              </div>
+            </div>
+            <div class="profile-rating-box" aria-label="Current rating">
+              <span>Elo rating</span>
+              <strong id="profile-rating">&mdash;</strong>
+              <span id="profile-peak">Peak &mdash;</span>
+            </div>
+          </section>
+
+          <div class="stats-grid profile-stats">
+            <div class="card stat-card">
+              <span class="stat-icon icon-info"><span data-icon="swords" data-icon-size="19"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Games played</span>
+                <span class="stat-value" id="ps-games">0</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon"><span data-icon="trophy" data-icon-size="19"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Wins</span>
+                <span class="stat-value" id="ps-wins">0</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon icon-warn"><span data-icon="handshake" data-icon-size="19"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Draws</span>
+                <span class="stat-value" id="ps-draws">0</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon icon-danger"><span data-icon="flag" data-icon-size="19"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Losses</span>
+                <span class="stat-value" id="ps-losses">0</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon"><span data-icon="target" data-icon-size="19"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Win rate</span>
+                <span class="stat-value" id="ps-winrate">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-main">
+              <section class="card" aria-labelledby="history-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="history-title">Game history</h3>
+                    <p class="muted small" id="history-note">Every rated game you have completed.</p>
+                  </div>
+                  <span class="badge" id="history-total">0 games</span>
+                </div>
+                <div class="game-list" id="history-list">
+                  <div class="skeleton-row"><span class="skeleton" style="width:36px;height:36px;border-radius:11px"></span><div class="grow"><div class="skeleton skeleton-line" style="width:55%"></div><div class="skeleton skeleton-line" style="width:35%;margin:0"></div></div></div>
+                  <div class="skeleton-row"><span class="skeleton" style="width:36px;height:36px;border-radius:11px"></span><div class="grow"><div class="skeleton skeleton-line" style="width:45%"></div><div class="skeleton skeleton-line" style="width:30%;margin:0"></div></div></div>
+                  <div class="skeleton-row"><span class="skeleton" style="width:36px;height:36px;border-radius:11px"></span><div class="grow"><div class="skeleton skeleton-line" style="width:50%"></div><div class="skeleton skeleton-line" style="width:32%;margin:0"></div></div></div>
+                </div>
+                <div class="text-center" style="margin-top:0.9rem">
+                  <button type="button" class="btn btn-secondary" id="history-more" hidden>
+                    <span data-icon="refresh" data-icon-size="16"></span>
+                    <span>Load more games</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <div class="profile-side">
+              <section class="card" aria-labelledby="edit-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="edit-title">Edit profile</h3>
+                    <p class="muted small">Change how you appear to other players.</p>
+                  </div>
+                </div>
+                <form id="profile-form" class="stack" style="gap:1rem" novalidate>
+                  <div class="profile-preview" id="avatar-preview"></div>
+
+                  <div>
+                    <span class="field-label" style="display:block;margin-bottom:0.45rem">Avatar piece</span>
+                    <div class="avatar-picker" id="avatar-picker" role="group" aria-label="Choose avatar piece">
+                      <button type="button" class="avatar-choice" data-avatar="king" aria-label="King">&#9812;</button>
+                      <button type="button" class="avatar-choice" data-avatar="queen" aria-label="Queen">&#9819;</button>
+                      <button type="button" class="avatar-choice" data-avatar="rook" aria-label="Rook">&#9814;</button>
+                      <button type="button" class="avatar-choice" data-avatar="bishop" aria-label="Bishop">&#9815;</button>
+                      <button type="button" class="avatar-choice" data-avatar="knight" aria-label="Knight">&#9816;</button>
+                      <button type="button" class="avatar-choice" data-avatar="pawn" aria-label="Pawn">&#9817;</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="field-label" style="display:block;margin-bottom:0.45rem">Avatar colour</span>
+                    <div class="color-picker" id="color-picker" role="group" aria-label="Choose avatar colour">
+                      <button type="button" class="color-choice av-emerald" data-color="emerald" aria-label="Emerald"><span data-icon="check" data-icon-size="16"></span></button>
+                      <button type="button" class="color-choice av-gold" data-color="gold" aria-label="Gold"><span data-icon="check" data-icon-size="16"></span></button>
+                      <button type="button" class="color-choice av-crimson" data-color="crimson" aria-label="Crimson"><span data-icon="check" data-icon-size="16"></span></button>
+                      <button type="button" class="color-choice av-ocean" data-color="ocean" aria-label="Ocean"><span data-icon="check" data-icon-size="16"></span></button>
+                      <button type="button" class="color-choice av-violet" data-color="violet" aria-label="Violet"><span data-icon="check" data-icon-size="16"></span></button>
+                      <button type="button" class="color-choice av-slate" data-color="slate" aria-label="Slate"><span data-icon="check" data-icon-size="16"></span></button>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="display-name-input">Display name</label>
+                    <div class="input-wrap">
+                      <input id="display-name-input" class="input no-toggle" type="text" name="displayName" maxlength="40" autocomplete="nickname" placeholder="Your display name" required>
+                    </div>
+                    <span class="hint">2-40 characters: letters, numbers, spaces, _ . ' -</span>
+                  </div>
+
+                  <div class="form-message" id="profile-form-message" role="alert" hidden></div>
+
+                  <button type="submit" class="btn btn-primary btn-block" id="profile-save-btn">
+                    <span data-icon="check" data-icon-size="18"></span>
+                    <span>Save changes</span>
+                  </button>
+                </form>
+              </section>
+
+              <section class="card" aria-labelledby="account-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="account-title">Account</h3>
+                    <p class="muted small">Private details only visible to you.</p>
+                  </div>
+                </div>
+                <div class="stack" style="gap:0.65rem">
+                  <div class="card-subtle">
+                    <span class="detail-label">Username</span>
+                    <strong id="account-username" style="display:block;font-size:0.92rem">@username</strong>
+                  </div>
+                  <div class="card-subtle">
+                    <span class="detail-label">Email</span>
+                    <strong id="account-email" style="display:block;font-size:0.92rem;overflow-wrap:anywhere">you@example.com</strong>
+                  </div>
+                  <div class="card-subtle">
+                    <span class="detail-label">Full name</span>
+                    <strong id="account-fullname" style="display:block;font-size:0.92rem">Your name</strong>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <a class="btn btn-secondary btn-block" href="/settings">
+                  <span data-icon="settings" data-icon-size="17"></span>
+                  <span>Open board &amp; app settings</span>
+                </a>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChessMaster - Online Chess Arena</span>
+        <span>Your profile, stats and games update automatically after every rated match.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/chess.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

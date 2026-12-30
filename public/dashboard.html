@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - ChessMaster</title>
+  <meta name="description" content="Your ChessMaster dashboard: play rated chess, solve daily puzzles, watch live games, track your rating and connect with friends.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn menu-toggle" data-sidebar-toggle aria-label="Open navigation">
+            <span data-icon="menu" data-icon-size="20"></span>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbar-title">Home</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">Your chess command centre</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="online-pill" id="online-pill" title="Players online in the arena">
+            <span class="presence-dot"></span>
+            <span id="online-count-label">Connecting...</span>
+          </span>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+          <a class="topbar-avatar" id="topbar-avatar" href="/profile" aria-label="Open your profile"></a>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- ============================== HOME ============================== -->
+        <section class="dash-panel active" id="panel-home" data-panel="home" aria-labelledby="home-heading">
+          <div class="welcome-card">
+            <div class="welcome-copy">
+              <span class="eyebrow"><span data-icon="sparkles" data-icon-size="15"></span> Online Chess Arena</span>
+              <h2 id="home-heading">Welcome back, <span id="welcome-name">Player</span></h2>
+              <p>Your board is ready. Jump into a rated game, take on today's puzzle, or watch live games from the arena.</p>
+              <div class="welcome-actions">
+                <button type="button" class="btn btn-primary btn-lg" data-goto-panel="play">
+                  <span data-icon="swords" data-icon-size="19"></span>
+                  <span>Play a game</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg" data-goto-panel="puzzles">
+                  <span data-icon="puzzle" data-icon-size="19"></span>
+                  <span>Daily puzzle</span>
+                </button>
+                <a class="btn btn-ghost btn-lg" href="/profile">
+                  <span data-icon="user" data-icon-size="19"></span>
+                  <span>View profile</span>
+                </a>
+              </div>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <span class="art-orbit"></span>
+              <span class="art-tile tile-a">&#9822;</span>
+              <span class="art-tile tile-b">&#9819;</span>
+              <span class="art-tile tile-c">&#9823;</span>
+              <span class="art-tile tile-d">&#9814;</span>
+              <span class="art-badge"><span data-icon="zap" data-icon-size="14"></span> Real opponents. Real ratings.</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <span class="stat-icon"><span data-icon="trending-up" data-icon-size="21"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Rating</span>
+                <span class="stat-value" id="stat-rating">&mdash;</span>
+                <span class="stat-meta" id="stat-rating-meta">Your Elo rating</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon icon-info"><span data-icon="swords" data-icon-size="21"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Games played</span>
+                <span class="stat-value" id="stat-games">&mdash;</span>
+                <span class="stat-meta" id="stat-games-meta">0 wins &middot; 0 losses &middot; 0 draws</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon icon-warn"><span data-icon="target" data-icon-size="21"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Win rate</span>
+                <span class="stat-value" id="stat-winrate">&mdash;</span>
+                <span class="stat-meta" id="stat-winrate-meta">Across all rated games</span>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-icon icon-danger"><span data-icon="crown" data-icon-size="21"></span></span>
+              <div class="stat-info">
+                <span class="stat-label">Highest rating</span>
+                <span class="stat-value" id="stat-best">&mdash;</span>
+                <span class="stat-meta">Personal best</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-grid">
+            <div class="stack" style="gap:1.15rem">
+              <section class="card" aria-labelledby="home-recent-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="home-recent-title">Your recent games</h3>
+                    <p class="muted small">Click any game to replay it move by move.</p>
+                  </div>
+                  <a class="text-link small" href="/profile">Full history <span data-icon="arrow-right" data-icon-size="15"></span></a>
+                </div>
+                <div class="game-list" id="home-recent-games">
+                  <div class="skeleton-row"><span class="skeleton" style="width:36px;height:36px;border-radius:11px"></span><div class="grow"><div class="skeleton skeleton-line" style="width:55%"></div><div class="skeleton skeleton-line" style="width:35%;margin:0"></div></div></div>
+                  <div class="skeleton-row"><span class="skeleton" style="width:36px;height:36px;border-radius:11px"></span><div class="grow"><div class="skeleton skeleton-line" style="width:45%"></div><div class="skeleton skeleton-line" style="width:30%;margin:0"></div></div></div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="home-public-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="home-public-title">Fresh from the arena</h3>
+                    <p class="muted small">The latest finished public games.</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-goto-panel="watch">Watch live <span data-icon="arrow-right" data-icon-size="15"></span></button>
+                </div>
+                <div class="game-list" id="home-recent-public"></div>
+              </section>
+            </div>
+
+            <div class="home-col-side">
+              <section class="card daily-card" aria-labelledby="home-daily-title">
+                <div class="daily-top">
+                  <span class="eyebrow"><span data-icon="calendar" data-icon-size="14"></span> Daily puzzle</span>
+                  <span class="badge" id="home-daily-status">Loading...</span>
+                </div>
+                <div class="mini-board-wrap">
+                  <div class="board-frame mini"><div id="home-daily-board"></div></div>
+                </div>
+                <h3 id="home-daily-title">Today's tactic</h3>
+                <p id="home-daily-prompt">Loading today's puzzle...</p>
+                <button type="button" class="btn btn-primary btn-block" data-goto-panel="puzzles" id="home-daily-btn">
+                  <span data-icon="puzzle" data-icon-size="18"></span>
+                  <span>Solve today's puzzle</span>
+                </button>
+              </section>
+
+              <section class="card" aria-labelledby="home-online-title">
+                <div class="card-head">
+                  <div>
+                    <h3 id="home-online-title">Players online</h3>
+                    <p class="muted small"><span id="home-online-count">0</span> in the arena right now</p>
+                  </div>
+                  <span class="badge badge-accent"><span class="presence-dot online"></span> Live</span>
+                </div>
+                <div class="online-list" id="home-online-list">
+                  <p class="empty-inline">Connecting to the arena...</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== PLAY ============================== -->
+        <section class="dash-panel" id="panel-play" data-panel="play" aria-labelledby="play-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="play-heading">Play chess</h2>
+            <p>Pick your time control and get matched with a real opponent. Every public, private and challenge game is rated.</p>
+          </div>
+
+          <div class="play-layout">
+            <section class="card" aria-labelledby="matchmaking-title">
+              <div class="card-head">
+                <div>
+                  <h3 id="matchmaking-title">Rated matchmaking</h3>
+                  <p class="muted small">Choose how much time each side gets for the whole game.</p>
+                </div>
+                <span class="badge badge-info"><span data-icon="shield" data-icon-size="13"></span> Rated</span>
+              </div>
+
+              <div class="time-options" id="time-options" role="group" aria-label="Time control">
+                <button type="button" class="time-option" data-time-control="1" aria-pressed="false"><strong>1</strong><span>min</span></button>
+                <button type="button" class="time-option" data-time-control="3" aria-pressed="false"><strong>3</strong><span>min</span></button>
+                <button type="button" class="time-option" data-time-control="5" aria-pressed="false"><strong>5</strong><span>min</span></button>
+                <button type="button" class="time-option" data-time-control="10" aria-pressed="false"><strong>10</strong><span>min</span></button>
+                <button type="button" class="time-option" data-time-control="15" aria-pressed="false"><strong>15</strong><span>min</span></button>
+              </div>
+
+              <div class="matchmaking-box" id="matchmaking-box" aria-live="polite"></div>
+
+              <p class="muted small" style="margin-top:0.85rem">
+                <span data-icon="info" data-icon-size="14"></span>
+                Clocks start once both players are on the board. Leave the page and the game stays open for you to reconnect.
+              </p>
+            </section>
+
+            <section class="card private-card" aria-labelledby="private-title">
+              <h3 id="private-title">Play with a friend</h3>
+              <p>Create a private room and share the code, or enter a code someone sent you.</p>
+
+              <div class="form-field">
+                <label for="private-time">Room time control</label>
+                <select id="private-time" class="input">
+                  <option value="1">1 minute - Bullet</option>
+                  <option value="3">3 minutes - Blitz</option>
+                  <option value="5" selected>5 minutes - Blitz</option>
+                  <option value="10">10 minutes - Rapid</option>
+                  <option value="15">15 minutes - Rapid</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="create-private-btn" style="margin-top:0.8rem">
+                <span data-icon="plus" data-icon-size="18"></span>
+                <span>Create private room</span>
+              </button>
+
+              <div class="or-divider">or join with a code</div>
+
+              <form id="join-room-form" class="join-code-form" novalidate>
+                <label class="sr-only" for="join-room-input" style="position:absolute;left:-9999px">Room code</label>
+                <input id="join-room-input" class="input code-input no-toggle" type="text" name="roomCode" placeholder="ROOM CODE" maxlength="10" autocomplete="off" spellcheck="false" required>
+                <button type="submit" class="btn btn-secondary">
+                  <span data-icon="log-in" data-icon-size="17"></span>
+                  <span>Join</span>
+                </button>
+              </form>
+              <p class="muted small" style="margin-top:0.75rem">
+                <span data-icon="lock" data-icon-size="14"></span>
+                Private rooms are hidden from the lobby and only visible to the two players.
+              </p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================== PUZZLES ============================== -->
+        <section class="dash-panel" id="panel-puzzles" data-panel="puzzles" aria-labelledby="puzzles-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="puzzles-heading">Daily puzzle</h2>
+            <p>A fresh tactical puzzle every day. Find the forced checkmate move by move - you can retry as often as you like.</p>
+          </div>
+
+          <div class="puzzle-layout">
+            <div class="card puzzle-board-card">
+              <div class="board-frame"><div id="puzzle-board"></div></div>
+            </div>
+
+            <div class="card puzzle-info-card">
+              <div class="puzzle-status-row">
+                <span class="badge badge-info" id="puzzle-side-badge">Loading</span>
+                <span class="badge" id="puzzle-moves-badge">Mate</span>
+                <span class="badge badge-accent" id="puzzle-solved-badge" hidden><span data-icon="check" data-icon-size="13"></span> Solved today</span>
+              </div>
+              <h3 id="puzzle-title">Loading today's puzzle...</h3>
+              <p id="puzzle-prompt">Please wait a moment while we set up the board.</p>
+              <div class="puzzle-feedback info" id="puzzle-feedback" role="status">Loading...</div>
+              <div class="puzzle-hint" id="puzzle-hint-box" hidden></div>
+              <div class="puzzle-solution" id="puzzle-solution" hidden></div>
+              <div class="puzzle-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="puzzle-hint-btn">
+                  <span data-icon="sparkles" data-icon-size="16"></span>
+                  <span>Show hint</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="puzzle-retry-btn">
+                  <span data-icon="refresh" data-icon-size="16"></span>
+                  <span>Reset puzzle</span>
+                </button>
+              </div>
+              <p class="muted small">Puzzles are validated on the server - your move is checked against the winning line, and illegal moves are rejected automatically.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== LEARN ============================== -->
+        <section class="dash-panel" id="panel-learn" data-panel="learn" aria-labelledby="learn-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="learn-heading">Learn chess</h2>
+            <p>A clear, practical refresher of the rules every player needs - from your first move to smart clock management.</p>
+          </div>
+
+          <div class="learn-grid">
+            <details class="card learn-card" open>
+              <summary><span class="learn-icon"><span data-icon="crown" data-icon-size="19"></span></span> How the pieces move</summary>
+              <div class="learn-body">
+                <p>Each side starts with 16 pieces. White always moves first, and players take turns moving one piece at a time.</p>
+                <div class="piece-guide" aria-hidden="true">
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9812;</span><span><strong>King</strong> - one square any direction</span></div>
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9819;</span><span><strong>Queen</strong> - any distance in a line</span></div>
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9814;</span><span><strong>Rook</strong> - files and ranks</span></div>
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9815;</span><span><strong>Bishop</strong> - diagonals</span></div>
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9816;</span><span><strong>Knight</strong> - L-shape, jumps pieces</span></div>
+                  <div class="piece-guide-item"><span class="piece-guide-glyph">&#9817;</span><span><strong>Pawn</strong> - forward one, captures diagonally</span></div>
+                </div>
+                <ul>
+                  <li>Knights are the only pieces that can jump over others.</li>
+                  <li>Pawns can move two squares from their starting rank and capture diagonally forward.</li>
+                  <li>You may never make a move that leaves your own king in check.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="card learn-card">
+              <summary><span class="learn-icon"><span data-icon="sparkles" data-icon-size="19"></span></span> Special moves: castling, en passant &amp; promotion</summary>
+              <div class="learn-body">
+                <p><strong>Castling</strong> moves your king two squares toward a rook, and the rook jumps to the square the king crossed. It requires that neither piece has moved, no pieces sit between them, and the king is not in check, does not pass through check and does not land in check.</p>
+                <p><strong>En passant</strong> lets a pawn capture an opponent's pawn that has just advanced two squares, as if it had only moved one. It must be played immediately on the very next move.</p>
+                <p><strong>Promotion</strong> happens when a pawn reaches the far rank. It must become a queen, rook, bishop or knight. In ChessMaster a picker appears automatically when you push a pawn to the last rank.</p>
+              </div>
+            </details>
+
+            <details class="card learn-card">
+              <summary><span class="learn-icon"><span data-icon="target" data-icon-size="19"></span></span> Check, checkmate &amp; stalemate</summary>
+              <div class="learn-body">
+                <p><strong>Check</strong> means your king is under attack. You must answer it immediately: move the king, block the attack or capture the attacking piece. The board highlights your king in red when it is in check.</p>
+                <p><strong>Checkmate</strong> ends the game - the king is in check and there is no legal way out. The player who delivers checkmate wins.</p>
+                <p><strong>Stalemate</strong> is a draw: the player to move has no legal move, but their king is not in check. Always make sure your winning attack does not accidentally stalemate.</p>
+              </div>
+            </details>
+
+            <details class="card learn-card">
+              <summary><span class="learn-icon"><span data-icon="shield" data-icon-size="19"></span></span> How games are drawn</summary>
+              <div class="learn-body">
+                <p>A game is drawn automatically by the server in these situations:</p>
+                <ul>
+                  <li><strong>Stalemate</strong> - no legal moves and the king is not in check.</li>
+                  <li><strong>Insufficient material</strong> - neither side can possibly deliver checkmate (for example king versus king).</li>
+                  <li><strong>Threefold repetition</strong> - the same position occurs three times.</li>
+                  <li><strong>Fifty-move rule</strong> - 50 moves by each player without a pawn move or capture.</li>
+                  <li><strong>Agreement</strong> - one player offers a draw and the other accepts.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="card learn-card">
+              <summary><span class="learn-icon"><span data-icon="book" data-icon-size="19"></span></span> Reading chess notation</summary>
+              <div class="learn-body">
+                <p>Every move in the move list uses standard algebraic notation (SAN). The piece letter is followed by the destination square: <strong>Nf3</strong> means knight to f3. Pawn moves have no letter, so <strong>e4</strong> is a pawn moving to e4.</p>
+                <ul>
+                  <li><strong>x</strong> marks a capture, for example <strong>Bxc6</strong>.</li>
+                  <li><strong>+</strong> means check and <strong>#</strong> means checkmate.</li>
+                  <li><strong>O-O</strong> is kingside castling and <strong>O-O-O</strong> is queenside castling.</li>
+                  <li><strong>=Q</strong> shows a pawn promoting to a queen.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="card learn-card">
+              <summary><span class="learn-icon"><span data-icon="clock" data-icon-size="19"></span></span> Time controls &amp; clock tips</summary>
+              <div class="learn-body">
+                <p>ChessMaster offers 1, 3, 5, 10 and 15 minute games. Each player has that much time for the whole game, and the clock of the player to move counts down.</p>
+                <ul>
+                  <li>Your clock only starts after both players have joined the board.</li>
+                  <li>If your time reaches zero you lose on time, unless the game already ended.</li>
+                  <li>In a winning position, slow down and check for counter-threats before moving fast.</li>
+                  <li>In a losing position, keep your clock pressure on - flag falls happen at every level.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="learn-cta">
+            <p class="muted">Know the rules? The fastest way to improve is to play real games and review them afterwards.</p>
+            <div class="hero-actions" style="margin-top:0">
+              <button type="button" class="btn btn-primary" data-goto-panel="play"><span data-icon="swords" data-icon-size="18"></span> Play now</button>
+              <button type="button" class="btn btn-secondary" data-goto-panel="puzzles"><span data-icon="puzzle" data-icon-size="18"></span> Try a puzzle</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== WATCH ============================== -->
+        <section class="dash-panel" id="panel-watch" data-panel="watch" aria-labelledby="watch-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="watch-heading">Watch live games</h2>
+            <p>Spectate public arena games in real time, or replay games that just finished. Private rooms stay private.</p>
+          </div>
+
+          <div class="watch-layout">
+            <section class="card" aria-labelledby="live-games-title">
+              <div class="card-head">
+                <div>
+                  <h3 id="live-games-title">Live now</h3>
+                  <p class="muted small"><span id="live-games-count">0</span> public games in progress</p>
+                </div>
+                <span class="badge badge-live">Live</span>
+              </div>
+              <div class="live-list" id="live-games-list">
+                <div class="empty-inline">Looking for live games...</div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="watch-recent-title">
+              <div class="card-head">
+                <div>
+                  <h3 id="watch-recent-title">Just finished</h3>
+                  <p class="muted small">Replay the latest completed arena games.</p>
+                </div>
+                <button type="button" class="icon-btn" id="watch-refresh" aria-label="Refresh recent games" title="Refresh">
+                  <span data-icon="refresh" data-icon-size="18"></span>
+                </button>
+              </div>
+              <div class="game-list" id="watch-recent-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================== LEADERBOARD ============================== -->
+        <section class="dash-panel" id="panel-leaderboard" data-panel="leaderboard" aria-labelledby="leaderboard-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="leaderboard-heading">Leaderboard</h2>
+            <p>The top 100 rated players in the ChessMaster arena. Every completed rated game changes the standings - including yours.</p>
+          </div>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Top players</h3>
+                <p class="muted small" id="leaderboard-note">Ranked by Elo rating.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="leaderboard-refresh">
+                <span data-icon="refresh" data-icon-size="16"></span>
+                <span>Refresh</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th class="num">Rating</th>
+                    <th class="num">Peak</th>
+                    <th class="num">Games</th>
+                    <th class="num">W / D / L</th>
+                    <th class="num">Win rate</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                  <tr><td colspan="7"><div class="empty-inline">Loading standings...</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============================== FRIENDS ============================== -->
+        <section class="dash-panel" id="panel-friends" data-panel="friends" aria-labelledby="friends-heading" hidden>
+          <div class="panel-heading">
+            <h2 id="friends-heading">Friends</h2>
+            <p>Add players you enjoy playing against, see who is online and send them a direct rated challenge.</p>
+          </div>
+
+          <div class="friends-layout">
+            <div class="friends-main">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Your friends <span class="count-badge" id="friends-count">0</span></h3>
+                    <p class="muted small" id="friends-online-note">0 online right now</p>
+                  </div>
+                </div>
+                <div class="friend-list" id="friends-list">
+                  <div class="empty-inline">Loading friends...</div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Incoming requests <span class="count-badge" id="incoming-count">0</span></h3>
+                    <p class="muted small">Players who want to be friends.</p>
+                  </div>
+                </div>
+                <div id="incoming-list">
+                  <div class="empty-inline">Loading requests...</div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Sent requests <span class="count-badge" id="outgoing-count">0</span></h3>
+                    <p class="muted small">Requests waiting for a reply.</p>
+                  </div>
+                </div>
+                <div id="outgoing-list">
+                  <div class="empty-inline">Loading requests...</div>
+                </div>
+              </section>
+            </div>
+
+            <div class="friends-side">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Find players</h3>
+                    <p class="muted small">Search by username or display name.</p>
+                  </div>
+                </div>
+                <form id="player-search-form" class="search-wrap" novalidate>
+                  <div class="search-input-wrap">
+                    <span class="search-icon"><span data-icon="search" data-icon-size="17"></span></span>
+                    <input id="player-search-input" class="input" type="search" placeholder="Search players..." maxlength="40" autocomplete="off">
+                  </div>
+                  <button type="submit" class="btn btn-secondary">Search</button>
+                </form>
+                <div class="search-results" id="player-search-results" hidden></div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Add by username</h3>
+                    <p class="muted small">Know their exact username? Send a request directly.</p>
+                  </div>
+                </div>
+                <form id="add-friend-form" class="search-wrap" novalidate>
+                  <div class="search-input-wrap">
+                    <span class="search-icon"><span data-icon="user-plus" data-icon-size="17"></span></span>
+                    <input id="add-friend-input" class="input" type="text" placeholder="Exact username" maxlength="20" autocomplete="off">
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Play together</h3>
+                  </div>
+                </div>
+                <p class="muted small" style="margin-bottom:0.8rem">When a friend is online, press <strong>Challenge</strong> next to their name. They will get an invite to a rated game - you play White.</p>
+                <div class="game-alert info">
+                  <span data-icon="info" data-icon-size="17"></span>
+                  <span>Challenges expire after 30 seconds if they are not answered.</span>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <span>ChessMaster - Online Chess Arena</span>
+        <span>Rated with Elo &middot; K-factor 32 &middot; Fair play, real opponents</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================== MODALS ============================== -->
+
+  <!-- Private room / waiting room modal -->
+  <div class="modal-backdrop" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-modal-title" hidden>
+    <section class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="room-modal-eyebrow">Private room</span>
+          <h2 id="room-modal-title">Room is ready</h2>
+          <p id="room-modal-text">Share this code with your opponent.</p>
+        </div>
+        <button type="button" class="icon-btn" data-room-close aria-label="Close"><span data-icon="close" data-icon-size="18"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="stat-card" style="justify-content:center;background:var(--surface-2);border-radius:14px;border:1px dashed var(--border-strong);padding:1rem">
+          <span class="mono" id="room-modal-code" style="font-size:2rem;font-weight:700;letter-spacing:0.22em;padding-left:0.22em">------</span>
+        </div>
+        <div class="modal-actions" style="margin-top:0;justify-content:center">
+          <button type="button" class="btn btn-secondary" id="room-modal-copy"><span data-icon="copy" data-icon-size="17"></span><span>Copy code</span></button>
+          <button type="button" class="btn btn-primary" id="room-modal-enter"><span data-icon="play" data-icon-size="17"></span><span>Enter room now</span></button>
+        </div>
+        <p class="muted small text-center" id="room-modal-note">The game starts as soon as your opponent joins the room. You will play White.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Incoming challenge modal -->
+  <div class="modal-backdrop" id="challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challenge-modal-title" hidden>
+    <section class="modal" style="text-align:center">
+      <div class="result-emblem" id="challenge-emblem" style="border-radius:20px"></div>
+      <h2 class="result-title" id="challenge-modal-title" style="font-size:1.45rem">Incoming challenge</h2>
+      <p class="result-subtitle" id="challenge-modal-text">A friend wants to play a rated game with you.</p>
+      <div class="result-stats" style="grid-template-columns:1fr 1fr">
+        <div class="result-stat"><span>Time control</span><strong id="challenge-modal-time">5 min</strong></div>
+        <div class="result-stat"><span>Expires in</span><strong id="challenge-modal-timer">30s</strong></div>
+      </div>
+      <div class="modal-actions" style="justify-content:center;margin-top:1.1rem">
+        <button type="button" class="btn btn-secondary" id="challenge-decline-btn"><span data-icon="close" data-icon-size="17"></span><span>Decline</span></button>
+        <button type="button" class="btn btn-primary" id="challenge-accept-btn"><span data-icon="swords" data-icon-size="17"></span><span>Accept &amp; play</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Friend invite modal (choose time control) -->
+  <div class="modal-backdrop" id="invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title" hidden>
+    <section class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Friend challenge</span>
+          <h2 id="invite-modal-title">Challenge player</h2>
+          <p id="invite-modal-subtitle">Choose a time control. You will play White.</p>
+        </div>
+        <button type="button" class="icon-btn" data-invite-close aria-label="Close"><span data-icon="close" data-icon-size="18"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-preview" id="invite-modal-friend"></div>
+        <div>
+          <span class="field-label" style="display:block;margin-bottom:0.45rem">Time control</span>
+          <div class="choice-grid" id="invite-time-options" role="group" aria-label="Time control">
+            <button type="button" class="choice-btn" data-invite-time="1"><strong>1</strong>min</button>
+            <button type="button" class="choice-btn" data-invite-time="3"><strong>3</strong>min</button>
+            <button type="button" class="choice-btn" data-invite-time="5"><strong>5</strong>min</button>
+            <button type="button" class="choice-btn" data-invite-time="10"><strong>10</strong>min</button>
+            <button type="button" class="choice-btn" data-invite-time="15"><strong>15</strong>min</button>
+          </div>
+        </div>
+        <p class="muted small" id="invite-modal-note">Your friend has 30 seconds to accept the challenge.</p>
+        <div class="modal-actions" style="margin-top:0.25rem">
+          <button type="button" class="btn btn-secondary" data-invite-close>Cancel</button>
+          <button type="button" class="btn btn-primary" id="invite-send-btn"><span data-icon="send" data-icon-size="17"></span><span>Send challenge</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Waiting for friend response modal -->
+  <div class="modal-backdrop" id="invite-wait-modal" role="dialog" aria-modal="true" aria-labelledby="invite-wait-title" hidden>
+    <section class="modal" style="text-align:center">
+      <div class="searching-ring" style="margin:0.2rem auto 0.9rem"><span class="spinner"></span></div>
+      <h2 class="result-title" id="invite-wait-title" style="font-size:1.4rem">Waiting for response...</h2>
+      <p class="result-subtitle" id="invite-wait-text">Your challenge has been sent.</p>
+      <div class="modal-actions" style="justify-content:center;margin-top:0.4rem">
+        <button type="button" class="btn btn-secondary" id="invite-cancel-btn"><span data-icon="close" data-icon-size="17"></span><span>Cancel challenge</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Generic confirm modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <section class="modal" style="width:min(420px,100%)">
+      <div class="modal-head">
+        <div>
+          <h2 id="confirm-modal-title">Are you sure?</h2>
+          <p id="confirm-modal-text"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chess.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

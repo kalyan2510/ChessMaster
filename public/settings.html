@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings - ChessMaster</title>
+  <meta name="description" content="Customise your ChessMaster experience: dark or light theme, board colours, piece styles, sounds, animations, board flip and preferred timer.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="settings">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar" aria-label="Sidebar navigation"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn menu-toggle" data-sidebar-toggle aria-label="Open navigation">
+            <span data-icon="menu" data-icon-size="20"></span>
+          </button>
+          <div>
+            <h1 class="topbar-title">Settings</h1>
+            <p class="topbar-subtitle">Appearance, gameplay &amp; board customisation</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+          <a class="topbar-avatar" id="topbar-avatar" href="/profile" aria-label="Open your profile"></a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="settings-layout">
+          <div class="settings-main">
+
+            <!-- Appearance -->
+            <section class="card" aria-labelledby="appearance-title">
+              <div class="settings-section">
+                <div class="settings-section-head">
+                  <span class="stat-icon"><span data-icon="sparkles" data-icon-size="20"></span></span>
+                  <div>
+                    <h3 id="appearance-title">Appearance</h3>
+                    <p>Choose how ChessMaster looks. Changes apply instantly to every page.</p>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="theme-label">Colour theme</span>
+                    <p>Switch between the dark arena and a bright daylight look.</p>
+                  </div>
+                  <div class="theme-choice-grid" id="theme-choices" role="group" aria-labelledby="theme-label">
+                    <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">
+                      <span class="theme-swatch dark-swatch" aria-hidden="true">
+                        <span class="sw-side"><i></i><i></i><i></i><i></i></span>
+                        <span class="sw-main"><i></i><i></i><i></i><i></i></span>
+                      </span>
+                      <span class="theme-name">Dark arena <span data-icon="check" data-icon-size="16"></span></span>
+                    </button>
+                    <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false">
+                      <span class="theme-swatch light-swatch" aria-hidden="true">
+                        <span class="sw-side"><i></i><i></i><i></i><i></i></span>
+                        <span class="sw-main"><i></i><i></i><i></i><i></i></span>
+                      </span>
+                      <span class="theme-name">Light daylight <span data-icon="check" data-icon-size="16"></span></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="board-theme-label">Board theme</span>
+                    <p>The colours of the light and dark squares on every chessboard.</p>
+                  </div>
+                  <div class="board-swatches" id="board-themes" role="group" aria-labelledby="board-theme-label">
+                    <button type="button" class="board-swatch" data-board-theme="green" aria-pressed="false">
+                      <span class="swatch-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span>Green</span>
+                    </button>
+                    <button type="button" class="board-swatch" data-board-theme="brown" aria-pressed="false">
+                      <span class="swatch-grid swatch-brown" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span>Brown</span>
+                    </button>
+                    <button type="button" class="board-swatch" data-board-theme="blue" aria-pressed="false">
+                      <span class="swatch-grid swatch-blue" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span>Blue</span>
+                    </button>
+                    <button type="button" class="board-swatch" data-board-theme="slate" aria-pressed="false">
+                      <span class="swatch-grid swatch-slate" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span>Slate</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="piece-style-label">Piece style</span>
+                    <p>Pick the look of the pieces. Classic uses solid glyphs for both sides.</p>
+                  </div>
+                  <div class="piece-style-options" id="piece-styles" role="group" aria-labelledby="piece-style-label">
+                    <button type="button" class="piece-style-btn" data-piece-style="classic" aria-pressed="false">
+                      <span class="piece-style-sample" aria-hidden="true"><span class="ps-white">&#9819;</span><span class="ps-black">&#9822;</span></span>
+                      <span>Classic</span>
+                    </button>
+                    <button type="button" class="piece-style-btn" data-piece-style="outline" aria-pressed="false">
+                      <span class="piece-style-sample" aria-hidden="true"><span class="ps-white">&#9819;</span><span class="ps-black">&#9822;</span></span>
+                      <span>Outline</span>
+                    </button>
+                    <button type="button" class="piece-style-btn" data-piece-style="neon" aria-pressed="false">
+                      <span class="piece-style-sample" aria-hidden="true"><span class="ps-white">&#9819;</span><span class="ps-black">&#9822;</span></span>
+                      <span>Neon</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Gameplay -->
+            <section class="card" aria-labelledby="gameplay-title">
+              <div class="settings-section">
+                <div class="settings-section-head">
+                  <span class="stat-icon icon-info"><span data-icon="swords" data-icon-size="20"></span></span>
+                  <div>
+                    <h3 id="gameplay-title">Gameplay &amp; board</h3>
+                    <p>Sound, motion, orientation and the time control you prefer to play.</p>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="feedback-label">Sound &amp; animation</span>
+                    <p>Audio cues for moves, captures, checks and results, plus smooth piece movement.</p>
+                  </div>
+                  <div class="toggle-list" role="group" aria-labelledby="feedback-label">
+                    <div class="toggle-row">
+                      <div class="toggle-row-copy">
+                        <strong id="sound-toggle-label">Sound effects</strong>
+                        <span>Move, capture, check and game-end sounds</span>
+                      </div>
+                      <label class="switch" title="Toggle sound effects">
+                        <input type="checkbox" id="toggle-sound" aria-labelledby="sound-toggle-label">
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-row-copy">
+                        <strong id="anim-toggle-label">Piece animations</strong>
+                        <span>Animate moves and captures on the board</span>
+                      </div>
+                      <label class="switch" title="Toggle piece animations">
+                        <input type="checkbox" id="toggle-animations" aria-labelledby="anim-toggle-label">
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="flip-label">Board orientation</span>
+                    <p>Which side of the board you see when a game starts. Auto places you at the bottom as Black.</p>
+                  </div>
+                  <div class="flip-options" id="flip-options" role="group" aria-labelledby="flip-label">
+                    <button type="button" class="flip-option" data-board-flip="white" aria-pressed="false">White<br><span class="muted small">bottom</span></button>
+                    <button type="button" class="flip-option" data-board-flip="black" aria-pressed="false">Black<br><span class="muted small">bottom</span></button>
+                    <button type="button" class="flip-option" data-board-flip="auto" aria-pressed="false">Auto<br><span class="muted small">by colour</span></button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <span class="setting-title" id="timer-label">Preferred timer</span>
+                    <p>Pre-selected time control for matchmaking, private rooms and friend challenges.</p>
+                  </div>
+                  <div class="timer-options" id="timer-options" role="group" aria-labelledby="timer-label">
+                    <button type="button" class="timer-option" data-timer-pref="1" aria-pressed="false"><strong>1</strong><span>min</span></button>
+                    <button type="button" class="timer-option" data-timer-pref="3" aria-pressed="false"><strong>3</strong><span>min</span></button>
+                    <button type="button" class="timer-option" data-timer-pref="5" aria-pressed="false"><strong>5</strong><span>min</span></button>
+                    <button type="button" class="timer-option" data-timer-pref="10" aria-pressed="false"><strong>10</strong><span>min</span></button>
+                    <button type="button" class="timer-option" data-timer-pref="15" aria-pressed="false"><strong>15</strong><span>min</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="game-alert info">
+              <span data-icon="shield" data-icon-size="18"></span>
+              <span>Your settings are stored in this browser and saved to your ChessMaster account, so they follow you to any device you sign in on.</span>
+            </div>
+          </div>
+
+          <aside class="settings-side">
+            <section class="card settings-preview" aria-labelledby="preview-title">
+              <div class="card-head" style="margin-bottom:0">
+                <div>
+                  <h3 id="preview-title">Live preview</h3>
+                  <p class="muted small">The board below updates as you change options.</p>
+                </div>
+              </div>
+              <div class="board-frame">
+                <div data-demo-board data-fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 4" data-last-from="f1" data-last-to="c4" data-coordinates="true"></div>
+              </div>
+            </section>
+
+            <section class="card save-status-card" aria-labelledby="save-title">
+              <h3 id="save-title" style="font-size:1.05rem">Sync status</h3>
+              <span class="save-status" id="save-status" role="status" aria-live="polite">
+                <span data-icon="check" data-icon-size="16"></span>
+                <span id="save-status-text">All changes saved</span>
+              </span>
+              <p class="muted small" id="save-status-note">Changes are saved automatically to your account as you make them.</p>
+              <div class="divider" style="margin:0.35rem 0"></div>
+              <button type="button" class="btn btn-secondary btn-block" id="reset-defaults-btn">
+                <span data-icon="refresh" data-icon-size="17"></span>
+                <span>Reset to defaults</span>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>ChessMaster - Online Chess Arena</span>
+        <span>Preferences are applied before every page paints, so there is no flash of the wrong theme.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/chess.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

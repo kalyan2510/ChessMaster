@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - ChessMaster</title>
+  <meta name="description" content="Log in to your ChessMaster account and return to the online chess arena.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body" data-page="login">
+
+  <div class="auth-shell">
+    <aside class="auth-visual">
+      <a class="brand" href="/" aria-label="ChessMaster home">
+        <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">ChessMaster</span>
+          <span class="brand-tag">Online Chess Arena</span>
+        </span>
+      </a>
+
+      <div class="auth-art" aria-hidden="true">
+        <div class="auth-art-board">
+          <span class="aa-cell light black-piece">&#9822;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell light black-piece">&#9819;</span>
+          <span class="aa-cell dark black-piece">&#9823;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell light white-piece">&#9815;</span>
+          <span class="aa-cell dark white-piece">&#9817;</span>
+          <span class="aa-cell light"></span>
+          <span class="aa-cell light white-piece">&#9817;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell light white-piece">&#9814;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell dark white-piece">&#9812;</span>
+          <span class="aa-cell light"></span>
+          <span class="aa-cell dark black-piece">&#9823;</span>
+          <span class="aa-cell light"></span>
+        </div>
+      </div>
+
+      <div class="auth-visual-copy">
+        <h1>Welcome back to the <span>arena.</span></h1>
+        <p>Your board is waiting. Sign in to pick up your next rated game, daily puzzle or challenge.</p>
+        <ul class="auth-points">
+          <li><span class="point-icon"><span data-icon="zap" data-icon-size="15"></span></span> Instant real-time matchmaking</li>
+          <li><span class="point-icon"><span data-icon="clock" data-icon-size="15"></span></span> Accurate server-side clocks</li>
+          <li><span class="point-icon"><span data-icon="trophy" data-icon-size="15"></span></span> Rated Elo games &amp; leaderboard</li>
+        </ul>
+      </div>
+
+      <div class="auth-visual-foot">
+        <span data-icon="shield" data-icon-size="16"></span>
+        <span>Secure sessions with hashed passwords</span>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-top-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+        <a class="btn btn-ghost btn-sm" href="/">Back to home</a>
+      </div>
+
+      <div class="auth-card">
+        <a class="brand auth-mobile-brand" href="/" aria-label="ChessMaster home">
+          <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">ChessMaster</span>
+            <span class="brand-tag">Online Chess Arena</span>
+          </span>
+        </a>
+
+        <h1>Log in to your account</h1>
+        <p class="auth-subtitle">Enter your username or email and password to continue.</p>
+
+        <form id="login-form" class="auth-form" method="post" action="/api/auth/login" novalidate>
+          <div class="form-field">
+            <label for="login-input">Username or email</label>
+            <div class="input-wrap">
+              <input id="login-input" class="input" type="text" name="login" autocomplete="username" placeholder="e.g. magnus or you@example.com" required maxlength="254" autofocus>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="password-input">Password</label>
+            <div class="input-wrap">
+              <input id="password-input" class="input" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="128">
+              <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false"></button>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember">
+              <span>Remember me for 30 days</span>
+            </label>
+            <a class="link small" href="/signup" title="Create a free account">Need an account?</a>
+          </div>
+
+          <div class="form-message" id="form-global-message" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <span data-icon="log-in" data-icon-size="19"></span>
+            <span>Log in</span>
+          </button>
+        </form>
+
+        <p class="auth-switch">New to ChessMaster? <a class="link" href="/signup">Create a free account</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

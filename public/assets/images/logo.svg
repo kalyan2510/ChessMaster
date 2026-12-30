@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ChessMaster">
+  <defs>
+    <linearGradient id="cm-g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b7ea73"/>
+      <stop offset="0.52" stop-color="#7dbd3f"/>
+      <stop offset="1" stop-color="#4d8628"/>
+    </linearGradient>
+    <linearGradient id="cm-s" x1="20" y1="14" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8f6d6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#cm-g)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+  <ellipse cx="32" cy="53" rx="19" ry="3.5" fill="#18300c" opacity="0.28"/>
+  <path d="M18.5 45.5h27l3.2-21.2-9.3 6.2L32 15.5l-7.4 15-9.3-6.2 3.2 21.2Z" fill="url(#cm-s)"/>
+  <circle cx="32" cy="11.2" r="3.3" fill="#ffffff"/>
+  <path d="M15 39.8h34l-1.2 6.7H16.2L15 39.8Z" fill="#ffffff" opacity="0.95"/>
+  <rect x="18" y="46.7" width="28" height="4.8" rx="2.4" fill="#f4fbea"/>
+  <path d="M25 34.5c3 1.8 11 2.1 14.2 0" fill="none" stroke="#6da737" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+</svg>

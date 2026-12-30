@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - ChessMaster</title>
+  <meta name="description" content="Create your free ChessMaster account and start playing real-time rated chess.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body" data-page="signup">
+
+  <div class="auth-shell">
+    <aside class="auth-visual">
+      <a class="brand" href="/" aria-label="ChessMaster home">
+        <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">ChessMaster</span>
+          <span class="brand-tag">Online Chess Arena</span>
+        </span>
+      </a>
+
+      <div class="auth-art" aria-hidden="true">
+        <div class="auth-art-board">
+          <span class="aa-cell light black-piece">&#9820;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell light black-piece">&#9818;</span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell dark"></span>
+          <span class="aa-cell light white-piece">&#9816;</span>
+          <span class="aa-cell dark white-piece">&#9817;</span>
+          <span class="aa-cell light white-piece">&#9817;</span>
+          <span class="aa-cell light white-piece">&#9817;</span>
+          <span class="aa-cell dark white-piece">&#9815;</span>
+          <span class="aa-cell light"></span>
+          <span class="aa-cell dark black-piece">&#9823;</span>
+          <span class="aa-cell dark white-piece">&#9814;</span>
+          <span class="aa-cell light"></span>
+          <span class="aa-cell dark white-piece">&#9812;</span>
+          <span class="aa-cell light black-piece">&#9821;</span>
+        </div>
+      </div>
+
+      <div class="auth-visual-copy">
+        <h1>Enter the <span>arena</span> in under a minute.</h1>
+        <p>Create a free account, get your starting rating and challenge real players from your very first game.</p>
+        <ul class="auth-points">
+          <li><span class="point-icon"><span data-icon="users" data-icon-size="15"></span></span> Play real opponents - no bots</li>
+          <li><span class="point-icon"><span data-icon="puzzle" data-icon-size="15"></span></span> Daily puzzles &amp; learn section</li>
+          <li><span class="point-icon"><span data-icon="bar-chart" data-icon-size="15"></span></span> Track every game &amp; rating change</li>
+        </ul>
+      </div>
+
+      <div class="auth-visual-foot">
+        <span data-icon="shield" data-icon-size="16"></span>
+        <span>Passwords are hashed with bcrypt - never stored in plain text</span>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-top-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+        <a class="btn btn-ghost btn-sm" href="/">Back to home</a>
+      </div>
+
+      <div class="auth-card">
+        <a class="brand auth-mobile-brand" href="/" aria-label="ChessMaster home">
+          <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name">ChessMaster</span>
+            <span class="brand-tag">Online Chess Arena</span>
+          </span>
+        </a>
+
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Join the arena and start playing rated chess in real time.</p>
+
+        <form id="signup-form" class="auth-form" method="post" action="/api/auth/signup" novalidate>
+          <div class="form-field">
+            <label for="fullname-input">Full name</label>
+            <div class="input-wrap">
+              <input id="fullname-input" class="input no-toggle" type="text" name="fullName" autocomplete="name" placeholder="e.g. Alex Morgan" required maxlength="60" autofocus>
+            </div>
+            <div class="form-message" data-error-for="fullName" role="alert" hidden></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="username-input">Username</label>
+              <div class="input-wrap">
+                <input id="username-input" class="input no-toggle" type="text" name="username" autocomplete="username" placeholder="alexmorgan" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+">
+              </div>
+              <span class="hint">3-20 letters, numbers or underscores.</span>
+              <div class="form-message" data-error-for="username" role="alert" hidden></div>
+            </div>
+            <div class="form-field">
+              <label for="email-input">Email</label>
+              <div class="input-wrap">
+                <input id="email-input" class="input no-toggle" type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+              </div>
+              <span class="hint">Used only to sign in.</span>
+              <div class="form-message" data-error-for="email" role="alert" hidden></div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="signup-password">Password</label>
+            <div class="input-wrap">
+              <input id="signup-password" class="input" type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="72">
+              <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false"></button>
+            </div>
+            <div class="password-strength" id="password-strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span class="hint">8+ characters with at least one letter and one number.</span>
+            <div class="form-message" data-error-for="password" role="alert" hidden></div>
+          </div>
+
+          <div class="form-field">
+            <label for="confirm-password">Confirm password</label>
+            <div class="input-wrap">
+              <input id="confirm-password" class="input" type="password" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" required maxlength="72">
+              <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false"></button>
+            </div>
+            <div class="form-message" data-error-for="confirmPassword" role="alert" hidden></div>
+          </div>
+
+          <div class="form-message" id="form-global-message" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <span data-icon="user-plus" data-icon-size="19"></span>
+            <span>Create account</span>
+          </button>
+          <p class="auth-terms">By creating an account you agree to play fairly, respect your opponents and keep your account credentials private.</p>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a class="link" href="/login">Log in</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      var input = document.getElementById('signup-password');
+      var meter = document.getElementById('password-strength');
+      if (!input || !meter) return;
+      var bars = meter.querySelectorAll('span');
+      input.addEventListener('input', function () {
+        var v = input.value;
+        var score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Za-z]/.test(v) && /\d/.test(v)) score++;
+        if (v.length >= 12 || /[^A-Za-z0-9]/.test(v)) score++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v) && /[^A-Za-z0-9]/.test(v) && v.length >= 10) score++;
+        var cls = score <= 1 ? 'on-weak' : score === 2 ? 'on-medium' : 'on-strong';
+        bars.forEach(function (bar, index) {
+          bar.className = index < score ? cls : '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

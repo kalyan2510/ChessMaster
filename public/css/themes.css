@@ -1,0 +1,148 @@
+/* ==========================================================================
+   ChessMaster themes and board palettes
+   ========================================================================== */
+
+:root {
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bahnschrift", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+/* ------------------------------- Dark theme ------------------------------ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15181a;
+  --bg-soft: #191c1f;
+  --surface: #202427;
+  --surface-2: #292e32;
+  --surface-3: #32383d;
+  --surface-glass: rgba(32, 36, 39, 0.86);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f3f6f2;
+  --text-muted: #a7b0ac;
+  --text-soft: #7f8a85;
+  --accent: #a3d95b;
+  --accent-strong: #8cc63f;
+  --accent-soft: rgba(163, 217, 91, 0.13);
+  --accent-soft-strong: rgba(163, 217, 91, 0.22);
+  --accent-contrast: #14200a;
+  --accent-text: #b9e774;
+  --secondary: #3a4248;
+  --danger: #ff7373;
+  --danger-soft: rgba(255, 115, 115, 0.12);
+  --warning: #ffc85c;
+  --warning-soft: rgba(255, 200, 92, 0.13);
+  --info: #6cb6ff;
+  --info-soft: rgba(108, 182, 255, 0.13);
+  --success: #71d894;
+  --success-soft: rgba(113, 216, 148, 0.13);
+  --sidebar-bg: #121517;
+  --sidebar-border: rgba(255, 255, 255, 0.065);
+  --topbar-bg: rgba(21, 24, 26, 0.86);
+  --input-bg: #191d20;
+  --input-border: rgba(255, 255, 255, 0.1);
+  --overlay: rgba(6, 8, 9, 0.74);
+  --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  --card-shadow-hover: 0 22px 52px rgba(0, 0, 0, 0.32);
+  --hero-glow: radial-gradient(circle at 82% 20%, rgba(163, 217, 91, 0.2), transparent 48%);
+  --skeleton: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  --scrollbar: #394147;
+}
+
+/* ------------------------------- Light theme ----------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f4ee;
+  --bg-soft: #e9eee6;
+  --surface: #ffffff;
+  --surface-2: #eef2ea;
+  --surface-3: #e2e9de;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --border: #dde5d9;
+  --border-strong: #c9d5c4;
+  --text: #1c2520;
+  --text-muted: #58665e;
+  --text-soft: #77857d;
+  --accent: #5f9d30;
+  --accent-strong: #4d8a22;
+  --accent-soft: rgba(95, 157, 48, 0.11);
+  --accent-soft-strong: rgba(95, 157, 48, 0.19);
+  --accent-contrast: #ffffff;
+  --accent-text: #4a8220;
+  --secondary: #e7eee2;
+  --danger: #d64545;
+  --danger-soft: rgba(214, 69, 69, 0.09);
+  --warning: #b3740a;
+  --warning-soft: rgba(210, 150, 30, 0.13);
+  --info: #2473c8;
+  --info-soft: rgba(36, 115, 200, 0.1);
+  --success: #2c8c54;
+  --success-soft: rgba(44, 140, 84, 0.11);
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e9de;
+  --topbar-bg: rgba(241, 244, 238, 0.9);
+  --input-bg: #f8faf6;
+  --input-border: #d5dfd0;
+  --overlay: rgba(22, 30, 25, 0.55);
+  --card-shadow: 0 16px 36px rgba(30, 48, 34, 0.07);
+  --card-shadow-hover: 0 22px 48px rgba(30, 48, 34, 0.12);
+  --hero-glow: radial-gradient(circle at 82% 20%, rgba(95, 157, 48, 0.14), transparent 48%);
+  --skeleton: linear-gradient(90deg, rgba(30, 50, 35, 0.05), rgba(30, 50, 35, 0.1), rgba(30, 50, 35, 0.05));
+  --scrollbar: #c3cec0;
+}
+
+/* ------------------------------- Board: green ---------------------------- */
+:root,
+[data-board="green"] {
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+  --coord-dark-on-light: #6c8a4c;
+  --coord-light-on-dark: #eeeed2;
+  --board-frame: #2c312d;
+  --board-frame-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------- Board: brown ---------------------------- */
+[data-board="brown"] {
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+  --coord-dark-on-light: #9a6c45;
+  --coord-light-on-dark: #f8ead6;
+  --board-frame: #4a3122;
+  --board-frame-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------- Board: blue ----------------------------- */
+[data-board="blue"] {
+  --sq-light: #dee6ee;
+  --sq-dark: #6488ad;
+  --coord-dark-on-light: #587c9f;
+  --coord-light-on-dark: #edf4fb;
+  --board-frame: #25384b;
+  --board-frame-edge: rgba(255, 255, 255, 0.09);
+}
+
+/* ------------------------------- Board: slate ---------------------------- */
+[data-board="slate"] {
+  --sq-light: #e5e3ea;
+  --sq-dark: #73708c;
+  --coord-dark-on-light: #66627f;
+  --coord-light-on-dark: #efedf5;
+  --board-frame: #2f2d3f;
+  --board-frame-edge: rgba(255, 255, 255, 0.09);
+}
+
+/* Shared board interaction colours */
+:root {
+  --last-move-tint: rgba(255, 213, 79, 0.48);
+  --selected-tint: rgba(255, 196, 52, 0.64);
+  --legal-dot: rgba(22, 30, 18, 0.34);
+  --legal-ring: rgba(22, 30, 18, 0.36);
+  --check-tint: rgba(255, 66, 66, 0.78);
+  --piece-white: #fbf9f2;
+  --piece-white-stroke: #30353a;
+  --piece-black: #22262b;
+  --piece-black-stroke: #0b0d0f;
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Chess - ChessMaster</title>
+  <meta name="description" content="Play a real-time rated chess game on ChessMaster with server-side clocks and instant board sync.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="game-body" data-page="game">
+
+  <header class="game-topbar">
+    <a class="brand" href="/dashboard" aria-label="Back to ChessMaster dashboard">
+      <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="36" height="36">
+      <span class="brand-text">
+        <span class="brand-name">ChessMaster</span>
+        <span class="brand-tag">Online Chess Arena</span>
+      </span>
+    </a>
+
+    <div class="game-room-info">
+      <span class="room-code-label">Room</span>
+      <button type="button" class="room-code-chip" id="room-code-chip" title="Copy room code" aria-label="Copy room code">
+        <span id="room-code-text">------</span>
+        <span data-icon="copy" data-icon-size="15"></span>
+      </button>
+      <span class="badge" id="game-mode-badge">Loading...</span>
+    </div>
+
+    <div class="game-topbar-actions">
+      <span class="conn-pill" id="conn-pill" title="Connection status">
+        <span class="conn-dot"></span>
+        <span id="conn-label">Connecting</span>
+      </span>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+      <a class="btn btn-secondary btn-sm" href="/dashboard" title="Back to dashboard">
+        <span data-icon="home" data-icon-size="17"></span>
+        <span class="hide-sm">Dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="game-layout">
+    <section class="game-board-area" aria-label="Chess board">
+      <div class="player-strip" id="top-player">
+        <div class="player-identity">
+          <span class="avatar avatar-sm av-slate"><span class="avatar-glyph">&#9822;</span></span>
+          <div class="player-copy">
+            <div class="player-name-row"><span class="player-name">Waiting for opponent...</span></div>
+            <div class="player-meta"><span>Share the room code to invite someone</span></div>
+          </div>
+        </div>
+        <div class="player-clocks">
+          <div class="player-clock" id="clock-black">
+            <span class="clock-time">--:--</span>
+            <span class="clock-label">Black</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-frame game-board-frame">
+        <div id="game-board" aria-label="Chess board"></div>
+        <div class="board-overlay" id="board-overlay" role="status" aria-live="polite">
+          <div class="board-overlay-card">
+            <span class="spinner"></span>
+            <h3>Setting up the board...</h3>
+            <p>Connecting to the game room.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-strip" id="bottom-player">
+        <div class="player-identity">
+          <span class="avatar avatar-sm av-emerald"><span class="avatar-glyph">&#9822;</span></span>
+          <div class="player-copy">
+            <div class="player-name-row"><span class="player-name">Loading...</span></div>
+            <div class="player-meta"><span>Getting your seat ready</span></div>
+          </div>
+        </div>
+        <div class="player-clocks">
+          <div class="player-clock" id="clock-white">
+            <span class="clock-time">--:--</span>
+            <span class="clock-label">White</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="game-alerts" class="stack" style="gap:0.5rem"></div>
+    </section>
+
+    <aside class="game-side">
+      <section class="card game-panel" id="game-panel" aria-labelledby="game-status-title">
+        <div class="game-panel-head">
+          <div>
+            <span class="eyebrow">Game status</span>
+            <h2 id="game-status-title">Connecting...</h2>
+          </div>
+          <span class="badge" id="turn-badge">Joining</span>
+        </div>
+        <div class="game-detail-grid" id="game-details">
+          <div><span class="detail-label">Time control</span><strong id="detail-time">&mdash;</strong></div>
+          <div><span class="detail-label">Mode</span><strong id="detail-mode">Rated</strong></div>
+          <div><span class="detail-label">Your side</span><strong id="detail-side">&mdash;</strong></div>
+          <div><span class="detail-label">Moves played</span><strong id="detail-moves">0</strong></div>
+        </div>
+      </section>
+
+      <div class="card game-controls" id="game-controls" hidden></div>
+
+      <section class="card moves-panel" aria-labelledby="moves-title">
+        <div class="card-head">
+          <h3 id="moves-title">Move list</h3>
+          <span class="badge" id="moves-count">0 moves</span>
+        </div>
+        <div class="move-list" id="move-list">
+          <div class="empty-inline">No moves yet. White moves first.</div>
+        </div>
+      </section>
+
+      <p class="game-tip muted small">
+        Click a piece to see its legal squares, then click a highlighted square to move. Castling, en passant and
+        promotion are handled automatically - pawns reaching the last rank let you pick a new piece.
+      </p>
+    </aside>
+  </main>
+
+  <!-- Result modal -->
+  <div class="modal-backdrop" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+    <section class="modal result-modal" id="result-modal-card"></section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chess.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/multiplayer.js"></script>
+</body>
+</html>

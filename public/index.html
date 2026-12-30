@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-board="green" data-pieces="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessMaster - Online Chess Arena | Play Real-Time Chess</title>
+  <meta name="description" content="Play real-time multiplayer chess against players around the world. Rated games, private rooms, friend challenges, daily puzzles, clocks and leaderboards.">
+  <meta name="theme-color" content="#15181a">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('cm_prefs') || '{}');
+        var d = document.documentElement;
+        d.dataset.theme = p.theme === 'light' ? 'light' : 'dark';
+        d.dataset.board = ['green', 'brown', 'blue', 'slate'].indexOf(p.boardTheme) > -1 ? p.boardTheme : 'green';
+        d.dataset.pieces = ['classic', 'outline', 'neon'].indexOf(p.pieceStyle) > -1 ? p.pieceStyle : 'classic';
+        d.dataset.animations = p.animationsEnabled === false ? 'off' : 'on';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing-body" data-page="home">
+
+  <header class="landing-nav">
+    <a class="brand" href="/" aria-label="ChessMaster home">
+      <img class="brand-logo" src="/assets/images/logo.svg" alt="" width="42" height="42">
+      <span class="brand-text">
+        <span class="brand-name">ChessMaster</span>
+        <span class="brand-tag">Online Chess Arena</span>
+      </span>
+    </a>
+    <nav class="landing-links" aria-label="Landing navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#why-chessmaster">Why ChessMaster</a>
+    </nav>
+    <div class="landing-nav-actions">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"></button>
+      <a class="btn btn-ghost btn-sm" href="/login">Log in</a>
+      <a class="btn btn-primary btn-sm" href="/signup">Create account</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span data-icon="sparkles" data-icon-size="15"></span> Real-time online chess</span>
+        <h1 class="hero-title">Your next great<br>game starts <span class="grad">here.</span></h1>
+        <p class="hero-lead">
+          Step into the ChessMaster arena and face real opponents from around the world.
+          Rated matchmaking, private rooms, friend challenges, daily puzzles and a full
+          move-by-move game archive - all in one fast, focused chess experience.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/signup">
+            <span data-icon="swords" data-icon-size="19"></span>
+            <span>Start playing free</span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="/login">
+            <span data-icon="log-in" data-icon-size="19"></span>
+            <span>Log in to play</span>
+          </a>
+        </div>
+        <ul class="hero-proof">
+          <li><span data-icon="check" data-icon-size="16"></span> Live multiplayer</li>
+          <li><span data-icon="check" data-icon-size="16"></span> Accurate clocks</li>
+          <li><span data-icon="check" data-icon-size="16"></span> Fair Elo ratings</li>
+          <li><span data-icon="check" data-icon-size="16"></span> Free forever</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-board-card">
+          <div class="floating-badge fb-clock">
+            <span class="fb-icon"><span data-icon="clock" data-icon-size="18"></span></span>
+            <span>5 + 0 Blitz<small>Live clock sync</small></span>
+          </div>
+          <div class="floating-badge fb-live">
+            <span class="fb-icon"><span data-icon="zap" data-icon-size="18"></span></span>
+            <span>Real opponents<small>No bots, ever</small></span>
+          </div>
+          <div class="floating-badge fb-rating">
+            <span class="fb-icon"><span data-icon="trending-up" data-icon-size="18"></span></span>
+            <span>Rated games<small>Elo leaderboard</small></span>
+          </div>
+          <div class="board-frame">
+            <div data-demo-board data-fen="r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 8" data-last-from="d7" data-last-to="d5" aria-label="Preview of a chess board"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="section-head-center">
+        <span class="eyebrow">Everything you need to play</span>
+        <h2>A complete chess arena, built for real games</h2>
+        <p>From the first pawn push to the final checkmate, every part of ChessMaster is designed to feel fast, fair and rewarding.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="zap" data-icon-size="22"></span></span>
+          <h3>Instant multiplayer</h3>
+          <p>Get paired with a real opponent in seconds. Every move is validated on the server and synced to both boards instantly over Socket.IO.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="clock" data-icon-size="22"></span></span>
+          <h3>Server-side clocks</h3>
+          <p>Choose 1, 3, 5, 10 or 15 minutes. Clocks run on the server, so flags fall exactly on time and results are always fair.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="target" data-icon-size="22"></span></span>
+          <h3>Complete chess rules</h3>
+          <p>Castling, en passant, promotion, check, checkmate, stalemate, threefold repetition, the fifty-move rule and insufficient material - all handled.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="users" data-icon-size="22"></span></span>
+          <h3>Friends &amp; challenges</h3>
+          <p>Search for players, build a friends list and send direct game challenges. Create a private room and share the code with anyone.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="puzzle" data-icon-size="22"></span></span>
+          <h3>Daily puzzle</h3>
+          <p>Sharpen your tactics with a new hand-picked checkmate puzzle every day. Find the mating line move by move.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon"><span data-icon="bar-chart" data-icon-size="22"></span></span>
+          <h3>Ratings &amp; game archive</h3>
+          <p>Every rated game updates your Elo rating and climbs the leaderboard. Replay any finished game with full move navigation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="how-it-works">
+      <div class="section-head-center">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to your first checkmate</h2>
+        <p>No downloads, no setup and no waiting around. Create an account and you are one click away from a live board.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">1</span>
+          <h3>Create your account</h3>
+          <p>Sign up with your name, username and email. Pick a piece avatar, get 1200 starting rating and enter the arena securely.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">2</span>
+          <h3>Find an opponent</h3>
+          <p>Jump into rated matchmaking, open a private room for a friend or send a direct challenge from your friends list.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">3</span>
+          <h3>Play, learn and climb</h3>
+          <p>Move your pieces, manage your clock and battle for checkmate. Then review the game, check the analysis-friendly move list and come back stronger.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="why-chessmaster">
+      <div class="cta-banner">
+        <div>
+          <span class="eyebrow">Ready to play?</span>
+          <h2>Join the ChessMaster arena today</h2>
+          <p>Real players, real clocks, real ratings. Create your free account and make your first move in under a minute.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/signup">
+            <span data-icon="user-plus" data-icon-size="19"></span>
+            <span>Create free account</span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="/login">I already have an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="brand-foot">
+      <strong>ChessMaster</strong> &nbsp;&middot;&nbsp; Online Chess Arena &nbsp;&middot;&nbsp; &copy; <span id="year">2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="/login">Log in</a>
+      <a href="/signup">Sign up</a>
+    </div>
+  </footer>
+
+  <script src="/js/chess.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
